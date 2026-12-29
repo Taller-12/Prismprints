@@ -1,100 +1,100 @@
 import React, { useState } from 'react';
 import {
-  ArrowUpRight, ArrowRight, Menu, X, Play, Check, ShieldCheck,
-  Layers3, Droplets, Sparkles, Factory, PackageCheck, Clock3,
-  Instagram, Facebook, Mail, Phone, MapPin, ChevronDown
+  ArrowUpRight, ArrowRight, Menu, X, Check, ShieldCheck, Package,
+  Droplets, Shirt, Tags, Coffee, Layers3, Play, Instagram, Facebook,
+  Mail, Phone, MapPin, Sparkles, ChevronRight
 } from 'lucide-react';
 
 const services = [
-  { n:'01', icon:Droplets, title:'Shrink Sleeve Labels', text:'360° branding that wraps your product in colour, clarity and shelf appeal.', tags:['Full-body sleeves','Tamper-evident options','Custom finishes'] },
-  { n:'02', icon:Layers3, title:'Product Labels', text:'Sharp, durable labels that keep your brand looking its best from shelf to hand.', tags:['Product labels','Custom sizes','Finishing options'] },
-  { n:'03', icon:PackageCheck, title:'Custom Packaging', text:'Thoughtful print solutions built around your product, audience and production needs.', tags:['Bespoke formats','Brand consistency','Production support'] }
+  { icon:Droplets, title:'Shrink sleeve labels', desc:'Full-body product branding with vibrant colour and a clean, shelf-ready finish.', items:['Bottles and containers','Custom sizes and artwork','Food, beverage and personal care'] },
+  { icon:Tags, title:'Product stickers & labels', desc:'Professional labels for products, packaging and everyday brand identification.', items:['Waterproof stickers','Non-waterproof stickers','Custom shapes and sizes'] },
+  { icon:Shirt, title:'T-shirts & hoodies', desc:'Put your identity on apparel with custom printed clothing for teams, events and businesses.', items:['Branded T-shirts','Custom hoodies','Staff and promotional wear'] },
+  { icon:Coffee, title:'Food & pouch packaging', desc:'Printed flexible packaging that helps your products look ready for the shelf.', items:['Tea, sugar and rice pouches','Snack wrappers','Custom printed pouches'] },
+  { icon:Package, title:'Soap & product wrappers', desc:'Packaging solutions for household, personal-care and everyday consumer products.', items:['Bar soap wrappers','Product wraps','Custom packaging formats'] },
+  { icon:Layers3, title:'Custom print projects', desc:'Have a specific product or packaging idea? Let’s work out the right print solution.', items:['Business and promotional print','Custom branding','Project-based production'] }
 ];
 
-const industries = [
-  { name:'Food & Beverage', detail:'Make every product impossible to overlook.', image:'https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=1000&q=85' },
-  { name:'Beauty & Personal Care', detail:'Packaging with the same care as what is inside.', image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85' },
-  { name:'Industrial & Household', detail:'Durable presentation for products that work hard.', image:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85' }
+const showcase = [
+  { title:'Beverage & bottle branding', detail:'Shrink sleeves · Product labels', image:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=85' },
+  { title:'Food & pantry packaging', detail:'Tea · Sugar · Rice · Snacks', image:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=85' },
+  { title:'Branded apparel', detail:'T-shirts · Hoodies · Team wear', image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85' },
+  { title:'Product labels', detail:'Waterproof · Non-waterproof', image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85' }
 ];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name:'', email:'', company:'', service:'Shrink sleeve labels', details:'' });
+  const [form, setForm] = useState({ name:'', email:'', company:'', service:'Shrink sleeve labels', quantity:'', details:'' });
   const closeMenu = () => setMenuOpen(false);
-  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const submit = (e) => {
+  const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = e => {
     e.preventDefault();
-    const body = encodeURIComponent(`Hello Prism Prints,\n\nI'd like to request a quote.\n\nName: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nService: ${form.service}\nProject details: ${form.details}`);
+    const body = encodeURIComponent(`Hello Prism Prints,\n\nI'd like to request a quote.\n\nName: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nService: ${form.service}\nQuantity: ${form.quantity}\nProject details: ${form.details}`);
     window.location.href = `mailto:hello@prismprints.co.ke?subject=Prism%20Prints%20Quote%20Request&body=${body}`;
     setSent(true);
   };
 
   return <>
-    <div className="announcement"><span className="live-dot" /> PACKAGING THAT WORKS AS HARD AS YOUR BRAND <span className="announce-right">KENYA · BUILT FOR BRANDS</span></div>
+    <div className="topline"><span className="top-dot"/> PRINT & PACKAGING SOLUTIONS <span className="topline-right">KENYA · MADE FOR YOUR BRAND</span></div>
     <header className="header">
-      <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark"><i/><i/><i/></span><span>PRISM<span className="brand-light">PRINTS</span><small>PRINT. PACK. IMPRESS.</small></span></a>
+      <a className="brand" href="#home" onClick={closeMenu}><span className="brand-symbol"><i/><i/><i/></span><span>PRISM<span className="brand-light">PRINTS</span><small>PRINT. PACK. IMPRESS.</small></span></a>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-        <a href="#services" onClick={closeMenu}>What we do</a><a href="#industries" onClick={closeMenu}>Industries</a><a href="#approach" onClick={closeMenu}>Our approach</a><a href="#work" onClick={closeMenu}>Our work</a>
-        <a className="nav-cta" href="#contact" onClick={closeMenu}>Start a project <ArrowUpRight size={16}/></a>
+        <a href="#services" onClick={closeMenu}>Services</a><a href="#solutions" onClick={closeMenu}>What we print</a><a href="#work" onClick={closeMenu}>Our work</a><a href="#about" onClick={closeMenu}>Why Prism</a>
+        <a className="nav-cta" href="#contact" onClick={closeMenu}>Request a quote <ArrowUpRight size={16}/></a>
       </nav>
-      <button className="mobile-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
+      <button className="mobile-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button>
     </header>
 
     <main>
       <section className="hero" id="home">
-        <div className="hero-bg" />
-        <div className="hero-content">
-          <div className="eyebrow"><span/> PRECISION PRINTING. POWERFUL PRESENCE.</div>
-          <h1>Your product<br/>deserves a <em>second look.</em></h1>
-          <p className="hero-copy">We turn packaging into a reason to pick your product up. Precision shrink sleeves and print solutions made to move your brand forward.</p>
-          <div className="hero-actions"><a className="button button-bright" href="#contact">Let's make it stand out <ArrowUpRight size={18}/></a><a className="text-link" href="#services">Explore our capabilities <ArrowRight size={17}/></a></div>
-          <div className="hero-proof"><div className="proof-icon"><ShieldCheck size={19}/></div><span><b>Made for the real world</b><small>Quality-focused printing from brief to finish.</small></span></div>
+        <div className="hero-copy">
+          <div className="eyebrow"><span/> PRINTING THAT PUTS YOUR BRAND FORWARD</div>
+          <h1>Make your product<br/>impossible to <em>ignore.</em></h1>
+          <p>From eye-catching shrink sleeves and product labels to branded apparel and flexible food packaging — Prism Prints helps businesses show up professionally.</p>
+          <div className="hero-actions"><a className="btn btn-lime" href="#contact">Get a quote <ArrowUpRight size={18}/></a><a className="link-arrow" href="#services">Explore our services <ArrowRight size={17}/></a></div>
+          <div className="hero-trust"><ShieldCheck size={20}/><span><b>One print partner. More ways to grow.</b><small>Packaging, labels and branded apparel under one roof.</small></span></div>
         </div>
-        <div className="hero-visual">
-          <div className="visual-orbit orbit-one"/><div className="visual-orbit orbit-two"/>
-          <img className="hero-product" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1100&q=90" alt="Bottled beverage product packaging" />
-          <div className="visual-label"><span className="label-line"/> THE POWER OF PRESENTATION <b>360°</b></div>
-          <div className="floating-note"><Sparkles size={16}/><span>Stand out<br/><b>on every shelf.</b></span></div>
+        <div className="hero-art">
+          <div className="hero-glow"/><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1200&q=90" alt="Bottled product packaging inspiration"/>
+          <div className="hero-stamp"><span>YOUR BRAND</span><b>ON THE<br/>SHELF.</b><small>MAKE IT COUNT.</small></div>
+          <div className="hero-caption"><span/> PACKAGING · LABELS · APPAREL</div>
         </div>
-        <div className="hero-bottom"><span>01 / 04 — BRAND IMPACT</span><span>SCROLL TO EXPLORE <span className="scroll-line"/></span></div>
+        <div className="hero-foot"><span>PRISM PRINTS / PRINT WITH PURPOSE</span><span>SCROLL TO DISCOVER ↓</span></div>
       </section>
 
       <section className="intro section-pad">
-        <div className="section-kicker">01 — THE PRISM DIFFERENCE</div>
-        <div className="intro-grid"><h2>Good packaging<br/>gets noticed.<br/><em>Great packaging</em><br/>gets remembered.</h2><div className="intro-copy"><p className="large-copy">Your packaging is often the first conversation your brand has with a customer. Make it count.</p><p>At Prism Prints, we specialise in precision shrink sleeve solutions for food, beverage, cosmetics and industrial brands. We bring together durable materials, vibrant printing and consistent quality to help products show up with confidence.</p><a className="under-link" href="#approach">The way we work <ArrowUpRight size={17}/></a></div></div>
+        <div className="kicker">01 / WHO WE ARE</div><div className="intro-grid"><h2>Good printing<br/>does more than<br/><em>look good.</em></h2><div><p className="intro-lead">It helps customers notice you, trust your product and remember your brand.</p><p>Prism Prints delivers practical, professional print solutions for businesses, product makers, retailers, events and growing brands. Whether you’re launching a product or refreshing your packaging, we help bring your ideas to life.</p><a className="dark-link" href="#contact">Let's discuss your project <ArrowUpRight size={17}/></a></div></div>
       </section>
 
       <section className="services section-pad" id="services">
-        <div className="section-head"><div><div className="section-kicker">02 — WHAT WE DO</div><h2>Print solutions.<br/><em>Brand elevation.</em></h2></div><p>From the first idea to the finished pack, we help you find the right print solution for your product.</p></div>
-        <div className="service-grid">{services.map((s)=><article className="service-card" key={s.n}><div className="service-top"><span>{s.n} / CAPABILITY</span><s.icon size={25}/></div><h3>{s.title}</h3><p>{s.text}</p><ul>{s.tags.map(t=><li key={t}><Check size={14}/>{t}</li>)}</ul><a href="#contact" aria-label={`Enquire about ${s.title}`} className="circle-link"><ArrowUpRight size={19}/></a></article>)}</div>
+        <div className="section-head"><div><div className="kicker">02 / OUR SERVICES</div><h2>Everything your brand<br/>needs to <em>stand out.</em></h2></div><p>Explore our core print and packaging services. Tell us what you need and we’ll help you plan the right solution.</p></div>
+        <div className="service-grid">{services.map((s,i)=><article className="service-card" key={s.title}><div className="service-top"><span>0{i+1} / SERVICE</span><s.icon size={25}/></div><h3>{s.title}</h3><p>{s.desc}</p><ul>{s.items.map(x=><li key={x}><Check size={14}/>{x}</li>)}</ul><a href="#contact" className="service-link">Enquire about this service <ArrowUpRight size={16}/></a></article>)}</div>
       </section>
 
-      <section className="industries section-pad" id="industries">
-        <div className="section-kicker">03 — WHO WE WORK WITH</div><div className="industry-heading"><h2>Different industries.<br/><em>One high standard.</em></h2><p>Packaging challenges are different. Our commitment to precision stays the same.</p></div>
-        <div className="industry-grid">{industries.map((item,i)=><article className="industry-card" key={item.name}><img src={item.image} alt={item.name}/><div className="industry-overlay"/><div className="industry-number">0{i+1}</div><div className="industry-info"><h3>{item.name}</h3><p>{item.detail}</p><a href="#contact">Talk to our team <ArrowUpRight size={16}/></a></div></article>)}</div>
-      </section>
-
-      <section className="approach section-pad" id="approach">
-        <div className="approach-image"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=85" alt="Modern printing and production equipment"/><div className="image-caption"><Factory size={18}/> PRECISION IN EVERY PROCESS</div></div>
-        <div className="approach-content"><div className="section-kicker">04 — OUR APPROACH</div><h2>Details matter.<br/><em>We make them count.</em></h2><p>Strong packaging starts long before the final print. We pay attention to the details that help your packaging perform and your brand stay consistent.</p><div className="approach-points"><div><span>01</span><section><b>Understand the brief</b><small>We start with your product, goals and practical requirements.</small></section></div><div><span>02</span><section><b>Get the details right</b><small>We focus on material, colour, fit and print quality.</small></section></div><div><span>03</span><section><b>Deliver with consistency</b><small>A quality-focused process from artwork approval to finished packaging.</small></section></div></div><a className="button button-outline" href="#contact">Discuss your project <ArrowUpRight size={17}/></a></div>
+      <section className="solutions section-pad" id="solutions">
+        <div className="kicker">03 / WHAT WE PRINT</div><div className="solutions-head"><h2>From the bottle<br/>to the <em>shop shelf.</em></h2><p>We work across different products and industries — helping your packaging and apparel carry a consistent, confident brand identity.</p></div>
+        <div className="solution-list"><div><span>01</span><b>Beverage & bottled products</b><small>Shrink sleeves and bottle labels</small><ChevronRight/></div><div><span>02</span><b>Food & pantry products</b><small>Tea, sugar, rice pouches and snack wrappers</small><ChevronRight/></div><div><span>03</span><b>Household & personal care</b><small>Bar soap wrappers and product labels</small><ChevronRight/></div><div><span>04</span><b>Businesses, teams & events</b><small>Printed T-shirts, hoodies and branded apparel</small><ChevronRight/></div><div><span>05</span><b>Retail & product brands</b><small>Waterproof and non-waterproof stickers</small><ChevronRight/></div></div>
       </section>
 
       <section className="work section-pad" id="work">
-        <div className="section-head"><div><div className="section-kicker">05 — THE WORK</div><h2>Made to be<br/><em>picked up.</em></h2></div><p>Every product has a story. The right packaging helps it get noticed. This space is ready for Prism Prints' real project photography and production videos.</p></div>
-        <div className="work-feature"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1600&q=90" alt="Beverage bottles arranged for packaging presentation"/><div className="work-feature-overlay"/><div className="work-feature-copy"><span>PACKAGING IN FOCUS / 001</span><h3>Make the first<br/>impression count.</h3><a href="#contact">Create something memorable <ArrowUpRight size={17}/></a></div><div className="work-side-note">YOUR BRAND. YOUR BOTTLE. YOUR MOMENT.</div></div>
-        <div className="video-note"><div className="play-icon"><Play size={18} fill="currentColor"/></div><div><b>Behind the print</b><p>Production films and customer project showcases will live here. Add your approved workshop footage and client videos to bring this section to life.</p></div><span className="coming-soon">VIDEO SHOWCASE</span></div>
+        <div className="section-head"><div><div className="kicker">04 / THE POSSIBILITIES</div><h2>Give your brand<br/>a better <em>finish.</em></h2></div><p>A snapshot of the product categories we support. Our customer project gallery will feature approved Prism Prints photos and production videos.</p></div>
+        <div className="showcase-grid">{showcase.map((item,i)=><article className="showcase-card" key={item.title}><img src={item.image} alt={item.title}/><div className="showcase-shade"/><div className="showcase-index">0{i+1}</div><div className="showcase-copy"><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}</div>
+        <div className="portfolio-callout"><div className="play-circle"><Play size={17} fill="currentColor"/></div><div><b>Real work. Real brands. Real results.</b><p>We’re preparing a showcase of customer projects, finished products and behind-the-scenes production. Have a project in mind? Let’s make yours the next feature.</p></div><a href="#contact">Start a project <ArrowUpRight size={17}/></a></div>
       </section>
 
-      <section className="cta-band"><div className="cta-glow"/><div className="section-kicker">06 — YOUR NEXT BIG THING STARTS HERE</div><h2>Let's put your<br/><em>brand in the spotlight.</em></h2><p>Tell us what you're creating. We'll help you explore the right print solution.</p><a className="button button-bright" href="#contact">Start a conversation <ArrowUpRight size={18}/></a></section>
+      <section className="about section-pad" id="about">
+        <div className="about-visual"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=85" alt="Printing production equipment"/><div className="about-tag"><Sparkles size={18}/> QUALITY IN EVERY DETAIL</div></div>
+        <div className="about-copy"><div className="kicker">05 / WHY PRISM PRINTS</div><h2>Your brand deserves<br/>a <em>reliable partner.</em></h2><p>We know your packaging and branded materials represent your business. That’s why we focus on understanding the brief, getting the details right and delivering work you can be proud to put your name on.</p><div className="about-points"><div><span>01</span><section><b>Solutions for different needs</b><small>From labels and sleeves to apparel and flexible packaging.</small></section></div><div><span>02</span><section><b>Attention to the details</b><small>We consider your product, artwork, material and intended use.</small></section></div><div><span>03</span><section><b>A clear project process</b><small>Discuss your requirements, confirm the details and move to production.</small></section></div></div><a className="btn btn-outline" href="#contact">Work with Prism Prints <ArrowUpRight size={17}/></a></div>
+      </section>
+
+      <section className="cta-band"><div className="kicker">YOUR NEXT PROJECT STARTS HERE</div><h2>Let’s make something<br/><em>worth noticing.</em></h2><p>Tell us what you want to print. We’ll help you take the next step.</p><a className="btn btn-dark" href="#contact">Request your quote <ArrowUpRight size={18}/></a></section>
 
       <section className="contact section-pad" id="contact">
-        <div className="contact-info"><div className="section-kicker">07 — GET IN TOUCH</div><h2>Have a product<br/>in mind? <em>Let's talk.</em></h2><p>Share a few details about your project and we'll get the conversation started.</p><div className="contact-detail"><Mail size={18}/><span><small>EMAIL</small><b>hello@prismprints.co.ke</b></span></div><div className="contact-detail"><Phone size={18}/><span><small>PHONE / WHATSAPP</small><b>Contact details to be added</b></span></div><div className="contact-detail"><MapPin size={18}/><span><small>LOCATION</small><b>Kenya</b></span></div></div>
-        <form className="quote-form" onSubmit={submit}><div className="form-title"><span>PROJECT ENQUIRY</span><span>LET'S GET STARTED <ArrowUpRight size={14}/></span></div><div className="form-row"><label>Your name<input name="name" required value={form.name} onChange={update} placeholder="e.g. Alex Mwangi"/></label><label>Email address<input name="email" type="email" required value={form.email} onChange={update} placeholder="you@company.com"/></label></div><label>Company name <span className="optional">(optional)</span><input name="company" value={form.company} onChange={update} placeholder="Your business"/></label><label>What do you need?<select name="service" value={form.service} onChange={update}><option>Shrink sleeve labels</option><option>Product labels</option><option>Custom packaging</option><option>Other print solution</option></select></label><label>Tell us about your project<textarea name="details" rows="4" value={form.details} onChange={update} placeholder="Product type, quantity, sizes, timeline..."/></label><button className="button button-bright form-submit" type="submit">Send project enquiry <ArrowUpRight size={18}/></button><small className="form-foot">Your email app will open with your enquiry ready to send.</small>{sent&&<p className="form-success">Your email draft is ready. Send it from your email app to complete the enquiry.</p>}</form>
+        <div className="contact-info"><div className="kicker">06 / CONTACT PRISM PRINTS</div><h2>Ready when<br/><em>you are.</em></h2><p>Send us your requirements for a quote. The more detail you share, the better we can understand your project.</p><div className="contact-detail"><Mail size={18}/><span><small>EMAIL</small><b>hello@prismprints.co.ke</b></span></div><div className="contact-detail"><MapPin size={18}/><span><small>SERVING</small><b>Kenya</b></span></div><div className="contact-note">For a faster quotation, include your product, size, material, quantity and artwork if available.</div></div>
+        <form className="quote-form" onSubmit={submit}><div className="form-title"><span>PROJECT ENQUIRY</span><span>LET'S GET STARTED <ArrowUpRight size={14}/></span></div><div className="form-row"><label>Your name<input name="name" required value={form.name} onChange={update} placeholder="Your full name"/></label><label>Email address<input name="email" type="email" required value={form.email} onChange={update} placeholder="you@company.com"/></label></div><label>Business / company <span className="optional">(optional)</span><input name="company" value={form.company} onChange={update} placeholder="Your business name"/></label><label>What would you like printed?<select name="service" value={form.service} onChange={update}><option>Shrink sleeve labels</option><option>Waterproof stickers / labels</option><option>Non-waterproof stickers / labels</option><option>T-shirts</option><option>Hoodies</option><option>Tea, sugar or rice pouches</option><option>Bar soap wrappers</option><option>Snack wrappers</option><option>Other custom print project</option></select></label><label>Estimated quantity <span className="optional">(if known)</span><input name="quantity" value={form.quantity} onChange={update} placeholder="e.g. 5,000 pieces"/></label><label>Project details<textarea name="details" rows="4" value={form.details} onChange={update} placeholder="Product, dimensions, material, colours, deadline or anything else we should know..."/></label><button className="btn btn-lime form-submit" type="submit">Prepare my enquiry <ArrowUpRight size={18}/></button><small className="form-foot">Your email application will open with the enquiry details ready to send.</small>{sent&&<p className="form-success">Your enquiry draft is ready. Send it from your email application to complete your request.</p>}</form>
       </section>
     </main>
-    <footer className="footer"><a className="brand" href="#home"><span className="brand-mark"><i/><i/><i/></span><span>PRISM<span className="brand-light">PRINTS</span><small>PRINT. PACK. IMPRESS.</small></span></a><p>Precision in every print. Impact in every package.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} PRISM PRINTS. ALL RIGHTS RESERVED.</span><span>BUILT FOR BRANDS WITH SOMETHING TO SAY.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+    <footer className="footer"><a className="brand" href="#home"><span className="brand-symbol"><i/><i/><i/></span><span>PRISM<span className="brand-light">PRINTS</span><small>PRINT. PACK. IMPRESS.</small></span></a><p>Professional printing and packaging solutions for growing brands.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} PRISM PRINTS. ALL RIGHTS RESERVED.</span><span>PRINT. PACK. IMPRESS.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
   </>;
 }
-
 export default App;
