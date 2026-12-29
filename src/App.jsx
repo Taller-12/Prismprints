@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 const services = [
-  { icon:Droplets, title:'Shrink sleeve labels', desc:'Full-body product branding with vibrant colour and a clean, shelf-ready finish.', items:['Bottles and containers','Custom sizes and artwork','Food, beverage and personal care'] },
+  { icon:Droplets, title:'Nylon shrink sleeve labels', desc:'Full-body product branding with vibrant colour and a clean, shelf-ready finish for bottles and containers.', items:['Standard MOQ: 30,000 pieces','Compulsory origination cylinder: KSh 15,000 per logo colour','Bottles, containers and custom artwork'] },
   { icon:Tags, title:'Product stickers & labels', desc:'Professional labels for products, packaging and everyday brand identification.', items:['Waterproof stickers','Non-waterproof stickers','Custom shapes and sizes'] },
   { icon:Shirt, title:'T-shirts & hoodies', desc:'Put your identity on apparel with custom printed clothing for teams, events and businesses.', items:['Branded T-shirts','Custom hoodies','Staff and promotional wear'] },
   { icon:Coffee, title:'Food & pouch packaging', desc:'Printed flexible packaging that helps your products look ready for the shelf.', items:['Tea, sugar and rice pouches','Snack wrappers','Custom printed pouches'] },
